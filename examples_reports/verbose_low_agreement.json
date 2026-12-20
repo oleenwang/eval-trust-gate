@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "evaltrust",
+    "version": "1.0.0",
+    "edition": "free-lite"
+  },
+  "input": {
+    "schema": "scores",
+    "records": 36,
+    "judged": 36,
+    "missing_verdicts": 0,
+    "judge_models": [
+      "fixture-judge-verbose"
+    ],
+    "path": "examples/verbose_low_agreement.jsonl"
+  },
+  "config": {
+    "threshold_kappa": 0.6,
+    "min_agreement": 0.8,
+    "allow_missing_verdicts": false,
+    "pass_threshold": 0.5,
+    "max_position_delta": 0.1,
+    "min_position_group": 5,
+    "max_verbosity_corr": 0.3,
+    "min_verbosity_n": 10,
+    "min_repeat_consistency": 0.8,
+    "min_repeat_items": 5
+  },
+  "metrics": {
+    "kappa": -0.08270676691729317,
+    "kappa_type": "quadratic_weighted",
+    "cohen_kappa": 0.027027027027027008,
+    "quadratic_weighted_kappa": -0.08270676691729317,
+    "kappa_undefined_reason": null,
+    "agreement_rate": 0.2222222222222222,
+    "agree_count": 8,
+    "n_judged": 36,
+    "n_records": 36,
+    "n_missing_verdicts": 0,
+    "wilson_95_low": 0.11716331975796465,
+    "wilson_95_high": 0.38084702946118176
+  },
+  "missing_verdicts": {
+    "count": 0,
+    "total": 36,
+    "rate": 0.0,
+    "allowed": false,
+    "status": "not_flagged",
+    "item_ids": [],
+    "details": []
+  },
+  "probes": {
+    "position_bias": {
+      "method": "compare pass rates between presentation-order groups (AB vs BA); two-sided pooled two-proportion z-test reported as a descriptive p-value",
+      "threshold": 0.1,
+      "min_group_size": 5,
+      "alpha": 0.05,
+      "pass_threshold": 0.5,
+      "status": "not_applicable",
+      "reason": "no records carry an 'order' field",
+      "flagged": false,
+      "n_ab": 0,
+      "n_ba": 0,
+      "passes_ab": 0,
+      "passes_ba": 0,
+      "pass_rate_ab": null,
+      "pass_rate_ba": null,
+      "delta": null,
+      "abs_delta": null,
+      "z": null,
+      "p_value": null
+    },
+    "verbosity_bias": {
+      "method": "Pearson correlation between judge verdict (labels coded pass=1, fail=0) and length field",
+      "threshold": 0.3,
+      "min_n": 10,
+      "flagged": true,
+      "length_field": "judge_reason_length",
+      "n": 36,
+      "pearson_r": 0.9798830016960199,
+      "abs_r": 0.9798830016960199,
+      "status": "flagged",
+      "reason": "|r|=0.980 is at or above 0.300 with n=36"
+    },
+    "repeat_consistency": {
+      "method": "share of items whose valid judge_repeats entries are all identical; items with fewer than two valid repeats are not comparable",
+      "threshold": 0.8,
+      "min_items": 5,
+      "flagged": true,
+      "items_with_repeats": 14,
+      "comparable_items": 14,
+      "consistent_items": 6,
+      "consistency_rate": 0.42857142857142855,
+      "inconsistency_rate": 0.5714285714285714,
+      "flip_rate": 0.5714285714285714,
+      "missing_repeat_entries": 0,
+      "unstable_item_ids": [
+        "verb-001",
+        "verb-002",
+        "verb-003",
+        "verb-004",
+        "verb-005",
+        "verb-006",
+        "verb-007",
+        "verb-008"
+      ],
+      "status": "flagged",
+      "reason": "repeat consistency 0.429 is below 0.800 across 14 items"
+    }
+  },
+  "gates": [
+    {
+      "id": "kappa",
+      "label": "Kappa (quadratic_weighted)",
+      "kind": "calibration",
+      "status": "fail",
+      "value": -0.08270676691729317,
+      "threshold": 0.6,
+      "op": ">=",
+      "comparator": ">=",
+      "detail": "kappa -0.083 < 0.600"
+    },
+    {
+      "id": "agreement",
+      "label": "Agreement rate",
+      "kind": "calibration",
+      "status": "fail",
+      "value": 0.2222222222222222,
+      "threshold": 0.8,
+      "op": ">=",
+      "comparator": ">=",
+      "detail": "agreement 0.222 < 0.800"
+    },
+    {
+      "id": "missing_verdicts",
+      "label": "No missing verdicts",
+      "kind": "guard",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "op": "==",
+      "comparator": "== 0 (or explicitly allowed)",
+      "detail": "no missing or errored judge verdicts"
+    },
+    {
+      "id": "verbosity_bias",
+      "label": "Verbosity-bias probe (correlation)",
+      "kind": "probe",
+      "status": "fail",
+      "value": 0.9798830016960199,
+      "threshold": 0.3,
+      "op": "<",
+      "comparator": "|r| < 0.30 with n >= 10",
+      "detail": "|r|=0.980 is at or above 0.300 with n=36"
+    },
+    {
+      "id": "repeat_consistency",
+      "label": "Repeat-consistency probe",
+      "kind": "probe",
+      "status": "fail",
+      "value": 0.42857142857142855,
+      "threshold": 0.8,
+      "op": ">=",
+      "comparator": "consistency >= 0.80 with >= 5 comparable items",
+      "detail": "repeat consistency 0.429 is below 0.800 across 14 items"
+    }
+  ],
+  "warnings": [],
+  "verdict": "FAIL"
+}

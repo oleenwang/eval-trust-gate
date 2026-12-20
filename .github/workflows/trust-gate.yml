@@ -1,0 +1,63 @@
+# Example judge trust gate. Runs on every push / PR and on demand.
+# It gates the COMMITTED labelled calibration sample at examples/clean.jsonl,
+# which passes the default thresholds. Replace --input with your own labelled
+# JSONL (or point it at examples/biased_position.jsonl to watch the gate fail).
+#
+# Note: this workflow is an example from an offline build and has not been
+# executed on GitHub-hosted runners; the same command was run locally and its
+# output is saved in examples_reports/ and TEST_OUTPUT.txt.
+name: trust-gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  judge-trust-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Trust gate on the labelled calibration sample (fails below thresholds)
+        run: |
+          python -m evaltrust.cli report \
+            --input examples/clean.jsonl \
+            --schema auto \
+            --threshold-kappa 0.60 \
+            --min-agreement 0.80 \
+            --out trust-report.md \
+            --fail-under > /dev/null
+          # Exit codes: 0 = all enforced gates passed, 1 = gate failure (job fails),
+          # 2 = bad input or arguments. Missing judge verdicts fail unless explicitly allowed.
+
+      - name: Write the JSON report and show the gate verdict
+        if: always()
+        run: |
+          python -m evaltrust.cli report \
+            --input examples/clean.jsonl \
+            --schema auto \
+            --threshold-kappa 0.60 \
+            --min-agreement 0.80 \
+            --out trust-report.json \
+            --json > /dev/null || true
+          if [ -f trust-report.json ]; then
+            python -c "import json; d=json.load(open('trust-report.json', encoding='utf-8')); print('Judge Trust Gate verdict:', d['verdict']); print('Failed gates:', [g['id'] for g in d['gates'] if g['status']=='fail'])"
+          fi
+
+      - name: Upload the trust report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-trust-report
+          path: |
+            trust-report.md
+            trust-report.json

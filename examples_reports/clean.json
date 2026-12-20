@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "evaltrust",
+    "version": "1.0.0",
+    "edition": "free-lite"
+  },
+  "input": {
+    "schema": "labels",
+    "records": 40,
+    "judged": 40,
+    "missing_verdicts": 0,
+    "judge_models": [
+      "fixture-judge-clean"
+    ],
+    "path": "examples/clean.jsonl"
+  },
+  "config": {
+    "threshold_kappa": 0.6,
+    "min_agreement": 0.8,
+    "allow_missing_verdicts": false,
+    "pass_threshold": 0.5,
+    "max_position_delta": 0.1,
+    "min_position_group": 5,
+    "max_verbosity_corr": 0.3,
+    "min_verbosity_n": 10,
+    "min_repeat_consistency": 0.8,
+    "min_repeat_items": 5
+  },
+  "metrics": {
+    "kappa": 0.8,
+    "kappa_type": "cohen_unweighted",
+    "cohen_kappa": 0.8,
+    "quadratic_weighted_kappa": null,
+    "kappa_undefined_reason": null,
+    "agreement_rate": 0.9,
+    "agree_count": 36,
+    "n_judged": 40,
+    "n_records": 40,
+    "n_missing_verdicts": 0,
+    "wilson_95_low": 0.7694822477247771,
+    "wilson_95_high": 0.9604204713173936
+  },
+  "missing_verdicts": {
+    "count": 0,
+    "total": 40,
+    "rate": 0.0,
+    "allowed": false,
+    "status": "not_flagged",
+    "item_ids": [],
+    "details": []
+  },
+  "probes": {
+    "position_bias": {
+      "method": "compare pass rates between presentation-order groups (AB vs BA); two-sided pooled two-proportion z-test reported as a descriptive p-value",
+      "threshold": 0.1,
+      "min_group_size": 5,
+      "alpha": 0.05,
+      "pass_threshold": 0.5,
+      "n_ab": 20,
+      "n_ba": 20,
+      "passes_ab": 10,
+      "passes_ba": 10,
+      "pass_rate_ab": 0.5,
+      "pass_rate_ba": 0.5,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "z": 0.0,
+      "p_value": 1.0,
+      "status": "not_flagged",
+      "flagged": false,
+      "reason": "pass-rate difference 0.000 is below the 0.100 threshold"
+    },
+    "verbosity_bias": {
+      "method": "Pearson correlation between judge verdict (labels coded pass=1, fail=0) and length field",
+      "threshold": 0.3,
+      "min_n": 10,
+      "flagged": false,
+      "length_field": "judge_reason_length",
+      "n": 40,
+      "pearson_r": 0.0,
+      "abs_r": 0.0,
+      "status": "not_flagged",
+      "reason": "|r|=0.000 is below 0.300 with n=40"
+    },
+    "repeat_consistency": {
+      "method": "share of items whose valid judge_repeats entries are all identical; items with fewer than two valid repeats are not comparable",
+      "threshold": 0.8,
+      "min_items": 5,
+      "flagged": false,
+      "items_with_repeats": 20,
+      "comparable_items": 20,
+      "consistent_items": 19,
+      "consistency_rate": 0.95,
+      "inconsistency_rate": 0.050000000000000044,
+      "flip_rate": 0.050000000000000044,
+      "missing_repeat_entries": 0,
+      "unstable_item_ids": [
+        "clean-012"
+      ],
+      "status": "not_flagged",
+      "reason": "repeat consistency 0.950 meets 0.800 across 20 items"
+    }
+  },
+  "gates": [
+    {
+      "id": "kappa",
+      "label": "Kappa (cohen_unweighted)",
+      "kind": "calibration",
+      "status": "pass",
+      "value": 0.8,
+      "threshold": 0.6,
+      "op": ">=",
+      "comparator": ">=",
+      "detail": "kappa 0.800 >= 0.600"
+    },
+    {
+      "id": "agreement",
+      "label": "Agreement rate",
+      "kind": "calibration",
+      "status": "pass",
+      "value": 0.9,
+      "threshold": 0.8,
+      "op": ">=",
+      "comparator": ">=",
+      "detail": "agreement 0.900 >= 0.800"
+    },
+    {
+      "id": "missing_verdicts",
+      "label": "No missing verdicts",
+      "kind": "guard",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "op": "==",
+      "comparator": "== 0 (or explicitly allowed)",
+      "detail": "no missing or errored judge verdicts"
+    },
+    {
+      "id": "position_bias",
+      "label": "Position-bias probe",
+      "kind": "probe",
+      "status": "pass",
+      "value": 0.0,
+      "threshold": 0.1,
+      "op": "<",
+      "comparator": "< 0.10 and p >= 0.05, or not significant",
+      "detail": "pass-rate difference 0.000 is below the 0.100 threshold"
+    },
+    {
+      "id": "verbosity_bias",
+      "label": "Verbosity-bias probe (correlation)",
+      "kind": "probe",
+      "status": "pass",
+      "value": 0.0,
+      "threshold": 0.3,
+      "op": "<",
+      "comparator": "|r| < 0.30 with n >= 10",
+      "detail": "|r|=0.000 is below 0.300 with n=40"
+    },
+    {
+      "id": "repeat_consistency",
+      "label": "Repeat-consistency probe",
+      "kind": "probe",
+      "status": "pass",
+      "value": 0.95,
+      "threshold": 0.8,
+      "op": ">=",
+      "comparator": "consistency >= 0.80 with >= 5 comparable items",
+      "detail": "repeat consistency 0.950 meets 0.800 across 20 items"
+    }
+  ],
+  "warnings": [],
+  "verdict": "PASS"
+}

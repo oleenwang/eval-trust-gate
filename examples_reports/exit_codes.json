@@ -1,0 +1,27 @@
+{
+  "biased_position": {
+    "expected": 1,
+    "json": 1,
+    "markdown": 1
+  },
+  "clean": {
+    "expected": 0,
+    "json": 0,
+    "markdown": 0
+  },
+  "missing_verdicts": {
+    "expected": 1,
+    "json": 1,
+    "markdown": 1
+  },
+  "missing_verdicts_allowed": {
+    "expected": 0,
+    "json": 0,
+    "markdown": 0
+  },
+  "verbose_low_agreement": {
+    "expected": 1,
+    "json": 1,
+    "markdown": 1
+  }
+}

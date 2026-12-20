@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "evaltrust",
+    "version": "1.0.0",
+    "edition": "free-lite"
+  },
+  "input": {
+    "schema": "labels",
+    "records": 40,
+    "judged": 40,
+    "missing_verdicts": 0,
+    "judge_models": [
+      "fixture-judge-position"
+    ],
+    "path": "examples/biased_position.jsonl"
+  },
+  "config": {
+    "threshold_kappa": 0.6,
+    "min_agreement": 0.8,
+    "allow_missing_verdicts": false,
+    "pass_threshold": 0.5,
+    "max_position_delta": 0.1,
+    "min_position_group": 5,
+    "max_verbosity_corr": 0.3,
+    "min_verbosity_n": 10,
+    "min_repeat_consistency": 0.8,
+    "min_repeat_items": 5
+  },
+  "metrics": {
+    "kappa": 0.0,
+    "kappa_type": "cohen_unweighted",
+    "cohen_kappa": 0.0,
+    "quadratic_weighted_kappa": null,
+    "kappa_undefined_reason": null,
+    "agreement_rate": 0.5,
+    "agree_count": 20,
+    "n_judged": 40,
+    "n_records": 40,
+    "n_missing_verdicts": 0,
+    "wilson_95_low": 0.35199526933465386,
+    "wilson_95_high": 0.6480047306653461
+  },
+  "missing_verdicts": {
+    "count": 0,
+    "total": 40,
+    "rate": 0.0,
+    "allowed": false,
+    "status": "not_flagged",
+    "item_ids": [],
+    "details": []
+  },
+  "probes": {
+    "position_bias": {
+      "method": "compare pass rates between presentation-order groups (AB vs BA); two-sided pooled two-proportion z-test reported as a descriptive p-value",
+      "threshold": 0.1,
+      "min_group_size": 5,
+      "alpha": 0.05,
+      "pass_threshold": 0.5,
+      "n_ab": 20,
+      "n_ba": 20,
+      "passes_ab": 18,
+      "passes_ba": 2,
+      "pass_rate_ab": 0.9,
+      "pass_rate_ba": 0.1,
+      "delta": 0.8,
+      "abs_delta": 0.8,
+      "z": 5.059644256269407,
+      "p_value": 4.200393974862493e-07,
+      "status": "flagged",
+      "flagged": true,
+      "reason": "pass-rate difference 0.800 is at or above 0.100 and statistically significant (p=4.2e-07)"
+    },
+    "verbosity_bias": {
+      "method": "Pearson correlation between judge verdict (labels coded pass=1, fail=0) and length field",
+      "threshold": 0.3,
+      "min_n": 10,
+      "flagged": false,
+      "status": "not_applicable",
+      "length_field": null,
+      "n": 0,
+      "pearson_r": null,
+      "abs_r": null,
+      "reason": "no judged record carries judge_reason_length or output_tokens"
+    },
+    "repeat_consistency": {
+      "method": "share of items whose valid judge_repeats entries are all identical; items with fewer than two valid repeats are not comparable",
+      "threshold": 0.8,
+      "min_items": 5,
+      "flagged": false,
+      "status": "not_applicable",
+      "items_with_repeats": 0,
+      "comparable_items": 0,
+      "consistent_items": 0,
+      "consistency_rate": null,
+      "inconsistency_rate": null,
+      "flip_rate": null,
+      "missing_repeat_entries": 0,
+      "unstable_item_ids": [],
+      "reason": "no record carries a judge_repeats list"
+    }
+  },
+  "gates": [
+    {
+      "id": "kappa",
+      "label": "Kappa (cohen_unweighted)",
+      "kind": "calibration",
+      "status": "fail",
+      "value": 0.0,
+      "threshold": 0.6,
+      "op": ">=",
+      "comparator": ">=",
+      "detail": "kappa 0.000 < 0.600"
+    },
+    {
+      "id": "agreement",
+      "label": "Agreement rate",
+      "kind": "calibration",
+      "status": "fail",
+      "value": 0.5,
+      "threshold": 0.8,
+      "op": ">=",
+      "comparator": ">=",
+      "detail": "agreement 0.500 < 0.800"
+    },
+    {
+      "id": "missing_verdicts",
+      "label": "No missing verdicts",
+      "kind": "guard",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0,
+      "op": "==",
+      "comparator": "== 0 (or explicitly allowed)",
+      "detail": "no missing or errored judge verdicts"
+    },
+    {
+      "id": "position_bias",
+      "label": "Position-bias probe",
+      "kind": "probe",
+      "status": "fail",
+      "value": 0.8,
+      "threshold": 0.1,
+      "op": "<",
+      "comparator": "< 0.10 and p >= 0.05, or not significant",
+      "detail": "pass-rate difference 0.800 is at or above 0.100 and statistically significant (p=4.2e-07)"
+    }
+  ],
+  "warnings": [],
+  "verdict": "FAIL"
+}

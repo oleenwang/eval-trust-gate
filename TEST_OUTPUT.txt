@@ -1,0 +1,188 @@
+﻿Judge Trust Gate - free lite v1.0.0 - TEST_OUTPUT
+Generated: 2026-12-20 (Asia/Shanghai) on Windows; interpreter: Python 3.12.14
+Command: python -m unittest discover -s tests -v   (cwd: free/)
+Exit code: 0
+----------------------------------------------------------------------
+test_bad_jsonl_and_empty_input_exit_2 (test_cli.BadInputTests.test_bad_jsonl_and_empty_input_exit_2) ... ok
+test_invalid_json_reports_line_number (test_cli.BadInputTests.test_invalid_json_reports_line_number) ... ok
+test_missing_input_file_exit_2 (test_cli.BadInputTests.test_missing_input_file_exit_2) ... ok
+test_missing_subcommand_or_required_argument_exits_2 (test_cli.BadInputTests.test_missing_subcommand_or_required_argument_exits_2) ... ok
+test_module_shorthand_works (test_cli.BadInputTests.test_module_shorthand_works) ... ok
+test_all_missing_verdicts_fail_closed_via_cli (test_cli.ExitCodeAndThresholdTests.test_all_missing_verdicts_fail_closed_via_cli) ... ok
+test_allow_missing_does_not_override_low_calibration (test_cli.ExitCodeAndThresholdTests.test_allow_missing_does_not_override_low_calibration) ... ok
+test_fail_under_flag_is_accepted_and_enforces (test_cli.ExitCodeAndThresholdTests.test_fail_under_flag_is_accepted_and_enforces) ... ok
+test_invalid_threshold_arguments_exit_2 (test_cli.ExitCodeAndThresholdTests.test_invalid_threshold_arguments_exit_2) ... ok
+test_schema_flag_explicit (test_cli.ExitCodeAndThresholdTests.test_schema_flag_explicit) ... ok
+test_thresholds_change_exit_code (test_cli.ExitCodeAndThresholdTests.test_thresholds_change_exit_code) ... ok
+test_balanced_order_does_not_flag_clean (test_cli.FixtureCliTests.test_balanced_order_does_not_flag_clean) ... ok
+test_biased_position_exit1 (test_cli.FixtureCliTests.test_biased_position_exit1) ... ok
+test_clean_markdown_exit0 (test_cli.FixtureCliTests.test_clean_markdown_exit0) ... ok
+test_missing_verdicts_exit1_then_exit0_when_explicitly_allowed (test_cli.FixtureCliTests.test_missing_verdicts_exit1_then_exit0_when_explicitly_allowed) ... ok
+test_verbose_low_agreement_exit1 (test_cli.FixtureCliTests.test_verbose_low_agreement_exit1) ... ok
+test_biased_json_reflects_failures (test_cli.JsonShapeTests.test_biased_json_reflects_failures) ... ok
+test_clean_json_shape (test_cli.JsonShapeTests.test_clean_json_shape) ... ok
+test_json_never_contains_nan_or_infinity_tokens (test_cli.JsonShapeTests.test_json_never_contains_nan_or_infinity_tokens) ... ok
+test_missing_json_lists_reasons_and_ids (test_cli.JsonShapeTests.test_missing_json_lists_reasons_and_ids) ... ok
+test_scores_json_has_qwk_and_wilson (test_cli.JsonShapeTests.test_scores_json_has_qwk_and_wilson) ... ok
+test_out_json_matches_stdout_and_parses (test_cli.OutputFileTests.test_out_json_matches_stdout_and_parses) ... ok
+test_out_markdown_matches_stdout (test_cli.OutputFileTests.test_out_markdown_matches_stdout) ... ok
+test_out_unwritable_path_exits_2 (test_cli.OutputFileTests.test_out_unwritable_path_exits_2) ... ok
+test_biased_fixture_fails_default_gate_only_via_kappa_agreement_position (test_fixtures.BiasedPositionFixtureTests.test_biased_fixture_fails_default_gate_only_via_kappa_agreement_position) ... ok
+test_kappa_and_agreement_are_low (test_fixtures.BiasedPositionFixtureTests.test_kappa_and_agreement_are_low) ... ok
+test_position_probe_flags (test_fixtures.BiasedPositionFixtureTests.test_position_probe_flags) ... ok
+test_clean_all_six_gates_pass (test_fixtures.CleanFixtureTests.test_clean_all_six_gates_pass) ... ok
+test_clean_probes_not_flagged (test_fixtures.CleanFixtureTests.test_clean_probes_not_flagged) ... ok
+test_clean_verdict_and_calibration (test_fixtures.CleanFixtureTests.test_clean_verdict_and_calibration) ... ok
+test_documented_defaults (test_fixtures.ConfigDefaultsTests.test_documented_defaults) ... ok
+test_expected_fixture_files_and_counts (test_fixtures.FixtureGeneratorTests.test_expected_fixture_files_and_counts) ... ok
+test_fixtures_are_line_delimited_json_without_trailing_noise (test_fixtures.FixtureGeneratorTests.test_fixtures_are_line_delimited_json_without_trailing_noise) ... ok
+test_regeneration_is_byte_identical (test_fixtures.FixtureGeneratorTests.test_regeneration_is_byte_identical) ... ok
+test_allow_missing_verdicts_makes_it_pass_but_still_reports (test_fixtures.MissingVerdictFixtureTests.test_allow_missing_verdicts_makes_it_pass_but_still_reports) ... ok
+test_calibration_alone_would_pass (test_fixtures.MissingVerdictFixtureTests.test_calibration_alone_would_pass) ... ok
+test_metric_gates_do_not_count_missing_as_agreement (test_fixtures.MissingVerdictFixtureTests.test_metric_gates_do_not_count_missing_as_agreement) ... ok
+test_missing_verdicts_fail_gate_and_are_listed (test_fixtures.MissingVerdictFixtureTests.test_missing_verdicts_fail_gate_and_are_listed) ... ok
+test_failed_gates (test_fixtures.VerboseLowAgreementFixtureTests.test_failed_gates) ... ok
+test_qwk_negative_and_agreement_low (test_fixtures.VerboseLowAgreementFixtureTests.test_qwk_negative_and_agreement_low) ... ok
+test_verbosity_and_repeat_probes_flag (test_fixtures.VerboseLowAgreementFixtureTests.test_verbosity_and_repeat_probes_flag) ... ok
+test_balanced_independent_ratings_give_zero (test_metrics.CohenKappaTests.test_balanced_independent_ratings_give_zero) ... ok
+test_both_constant_on_different_classes_is_zero_not_undefined (test_metrics.CohenKappaTests.test_both_constant_on_different_classes_is_zero_not_undefined) ... ok
+test_empty_is_none (test_metrics.CohenKappaTests.test_empty_is_none) ... ok
+test_hand_computed_binary (test_metrics.CohenKappaTests.test_hand_computed_binary) ... ok
+test_kappa_paradox_high_agreement_low_kappa (test_metrics.CohenKappaTests.test_kappa_paradox_high_agreement_low_kappa) ... ok
+test_length_mismatch_raises (test_metrics.CohenKappaTests.test_length_mismatch_raises) ... ok
+test_multiclass_hand_computed (test_metrics.CohenKappaTests.test_multiclass_hand_computed) ... ok
+test_perfect_agreement (test_metrics.CohenKappaTests.test_perfect_agreement) ... ok
+test_single_shared_class_is_undefined (test_metrics.CohenKappaTests.test_single_shared_class_is_undefined) ... ok
+test_symmetry_in_raters (test_metrics.CohenKappaTests.test_symmetry_in_raters) ... ok
+test_systematic_disagreement_gives_minus_one (test_metrics.CohenKappaTests.test_systematic_disagreement_gives_minus_one) ... ok
+test_pearson_exact_values (test_metrics.CorrelationAndZTest.test_pearson_exact_values) ... ok
+test_pearson_length_mismatch_raises (test_metrics.CorrelationAndZTest.test_pearson_length_mismatch_raises) ... ok
+test_pearson_too_short_is_none (test_metrics.CorrelationAndZTest.test_pearson_too_short_is_none) ... ok
+test_pearson_zero_covariance (test_metrics.CorrelationAndZTest.test_pearson_zero_covariance) ... ok
+test_pearson_zero_variance_is_none (test_metrics.CorrelationAndZTest.test_pearson_zero_variance_is_none) ... ok
+test_two_proportion_all_zero_or_all_one_p_is_one (test_metrics.CorrelationAndZTest.test_two_proportion_all_zero_or_all_one_p_is_one) ... ok
+test_two_proportion_equal_rates_p_is_one (test_metrics.CorrelationAndZTest.test_two_proportion_equal_rates_p_is_one) ... ok
+test_two_proportion_invalid_inputs (test_metrics.CorrelationAndZTest.test_two_proportion_invalid_inputs) ... ok
+test_two_proportion_symmetry (test_metrics.CorrelationAndZTest.test_two_proportion_symmetry) ... ok
+test_two_proportion_z_known_value (test_metrics.CorrelationAndZTest.test_two_proportion_z_known_value) ... ok
+test_binary_qwk_equals_unweighted_kappa (test_metrics.QuadraticWeightedKappaTests.test_binary_qwk_equals_unweighted_kappa) ... ok
+test_empty_is_none (test_metrics.QuadraticWeightedKappaTests.test_empty_is_none) ... ok
+test_hand_computed_three_categories (test_metrics.QuadraticWeightedKappaTests.test_hand_computed_three_categories) ... ok
+test_length_mismatch_raises (test_metrics.QuadraticWeightedKappaTests.test_length_mismatch_raises) ... ok
+test_ordinal_linear_shift_has_positive_kappa (test_metrics.QuadraticWeightedKappaTests.test_ordinal_linear_shift_has_positive_kappa) ... ok
+test_perfect_agreement_is_one (test_metrics.QuadraticWeightedKappaTests.test_perfect_agreement_is_one) ... ok
+test_single_category_is_undefined (test_metrics.QuadraticWeightedKappaTests.test_single_category_is_undefined) ... ok
+test_unknown_explicit_category_raises (test_metrics.QuadraticWeightedKappaTests.test_unknown_explicit_category_raises) ... ok
+test_36_of_40_clean_fixture (test_metrics.WilsonTests.test_36_of_40_clean_fixture) ... ok
+test_99_percent_interval_is_wider_than_95 (test_metrics.WilsonTests.test_99_percent_interval_is_wider_than_95) ... ok
+test_all_successes (test_metrics.WilsonTests.test_all_successes) ... ok
+test_interval_contains_proportion_and_is_bounded (test_metrics.WilsonTests.test_interval_contains_proportion_and_is_bounded) ... ok
+test_invalid_counts_raise (test_metrics.WilsonTests.test_invalid_counts_raise) ... ok
+test_known_value_5_of_10 (test_metrics.WilsonTests.test_known_value_5_of_10) ... ok
+test_standard_normal_quantile (test_metrics.WilsonTests.test_standard_normal_quantile) ... ok
+test_zero_n_is_none (test_metrics.WilsonTests.test_zero_n_is_none) ... ok
+test_zero_successes (test_metrics.WilsonTests.test_zero_successes) ... ok
+test_config_echo_and_custom_probe_thresholds (test_probes.GateConfigTests.test_config_echo_and_custom_probe_thresholds) ... ok
+test_overall_pass_shape_and_gate_ids (test_probes.GateConfigTests.test_overall_pass_shape_and_gate_ids) ... ok
+test_result_is_json_serialisable_without_nan (test_probes.GateConfigTests.test_result_is_json_serialisable_without_nan) ... ok
+test_scores_schema_uses_qwk_as_primary (test_probes.GateConfigTests.test_scores_schema_uses_qwk_as_primary) ... ok
+test_thresholds_are_inclusive (test_probes.GateConfigTests.test_thresholds_are_inclusive) ... ok
+test_all_missing_fails_closed_even_when_allowed (test_probes.HumanAndJudgeValidationTests.test_all_missing_fails_closed_even_when_allowed) ... ok
+test_invalid_human_label_raises (test_probes.HumanAndJudgeValidationTests.test_invalid_human_label_raises) ... ok
+test_invalid_human_score_raises (test_probes.HumanAndJudgeValidationTests.test_invalid_human_score_raises) ... ok
+test_judge_error_marks_verdict_missing_even_with_stale_value (test_probes.HumanAndJudgeValidationTests.test_judge_error_marks_verdict_missing_even_with_stale_value) ... ok
+test_missing_human_label_raises (test_probes.HumanAndJudgeValidationTests.test_missing_human_label_raises) ... ok
+test_missing_judge_key_null_and_empty_are_missing (test_probes.HumanAndJudgeValidationTests.test_missing_judge_key_null_and_empty_are_missing) ... ok
+test_missing_verdicts_excluded_from_metrics_and_fail_by_default (test_probes.HumanAndJudgeValidationTests.test_missing_verdicts_excluded_from_metrics_and_fail_by_default) ... ok
+test_negative_or_non_numeric_length_raises (test_probes.HumanAndJudgeValidationTests.test_negative_or_non_numeric_length_raises) ... ok
+test_non_list_judge_repeats_raises (test_probes.HumanAndJudgeValidationTests.test_non_list_judge_repeats_raises) ... ok
+test_one_class_ratings_fail_closed (test_probes.HumanAndJudgeValidationTests.test_one_class_ratings_fail_closed) ... ok
+test_score_mode_invalid_judge_values_are_missing (test_probes.HumanAndJudgeValidationTests.test_score_mode_invalid_judge_values_are_missing) ... ok
+test_unrecognised_judge_label_counts_as_missing_not_input_error (test_probes.HumanAndJudgeValidationTests.test_unrecognised_judge_label_counts_as_missing_not_input_error) ... ok
+test_load_jsonl_missing_file_raises_input_error (test_probes.JsonlParsingTests.test_load_jsonl_missing_file_raises_input_error) ... ok
+test_load_jsonl_tolerates_bom_and_crlf (test_probes.JsonlParsingTests.test_load_jsonl_tolerates_bom_and_crlf) ... ok
+test_parse_blank_lines_and_bad_json (test_probes.JsonlParsingTests.test_parse_blank_lines_and_bad_json) ... ok
+test_biased_fixture_shape_is_flagged (test_probes.PositionProbeTests.test_biased_fixture_shape_is_flagged) ... ok
+test_effect_above_threshold_but_not_significant_is_not_flagged (test_probes.PositionProbeTests.test_effect_above_threshold_but_not_significant_is_not_flagged) ... ok
+test_equal_rates_are_not_flagged (test_probes.PositionProbeTests.test_equal_rates_are_not_flagged) ... ok
+test_no_order_field_is_not_applicable (test_probes.PositionProbeTests.test_no_order_field_is_not_applicable) ... ok
+test_one_arm_missing_is_insufficient (test_probes.PositionProbeTests.test_one_arm_missing_is_insufficient) ... ok
+test_score_mode_pass_threshold_controls_position_probe (test_probes.PositionProbeTests.test_score_mode_pass_threshold_controls_position_probe) ... ok
+test_small_arm_is_insufficient_not_flagged (test_probes.PositionProbeTests.test_small_arm_is_insufficient_not_flagged) ... ok
+test_consistency_at_threshold_is_not_flagged (test_probes.RepeatProbeTests.test_consistency_at_threshold_is_not_flagged) ... ok
+test_low_consistency_is_flagged (test_probes.RepeatProbeTests.test_low_consistency_is_flagged) ... ok
+test_missing_and_invalid_repeat_entries (test_probes.RepeatProbeTests.test_missing_and_invalid_repeat_entries) ... ok
+test_no_repeats_is_not_applicable (test_probes.RepeatProbeTests.test_no_repeats_is_not_applicable) ... ok
+test_score_mode_repeats_and_empty_list (test_probes.RepeatProbeTests.test_score_mode_repeats_and_empty_list) ... ok
+test_too_few_comparable_items_is_insufficient (test_probes.RepeatProbeTests.test_too_few_comparable_items_is_insufficient) ... ok
+test_auto_detects_labels (test_probes.SchemaAndNormalizationTests.test_auto_detects_labels) ... ok
+test_auto_detects_scores (test_probes.SchemaAndNormalizationTests.test_auto_detects_scores) ... ok
+test_duplicate_item_id_same_model_raises (test_probes.SchemaAndNormalizationTests.test_duplicate_item_id_same_model_raises) ... ok
+test_empty_input_raises (test_probes.SchemaAndNormalizationTests.test_empty_input_raises) ... ok
+test_explicit_schema_overrides_detection (test_probes.SchemaAndNormalizationTests.test_explicit_schema_overrides_detection) ... ok
+test_explicit_wrong_schema_fails_on_missing_human (test_probes.SchemaAndNormalizationTests.test_explicit_wrong_schema_fails_on_missing_human) ... ok
+test_invalid_order_raises (test_probes.SchemaAndNormalizationTests.test_invalid_order_raises) ... ok
+test_label_aliases_and_numeric_zero_one (test_probes.SchemaAndNormalizationTests.test_label_aliases_and_numeric_zero_one) ... ok
+test_lowercase_order_is_normalised (test_probes.SchemaAndNormalizationTests.test_lowercase_order_is_normalised) ... ok
+test_missing_item_id_and_empty_item_id_raise (test_probes.SchemaAndNormalizationTests.test_missing_item_id_and_empty_item_id_raise) ... ok
+test_mixed_schema_raises (test_probes.SchemaAndNormalizationTests.test_mixed_schema_raises) ... ok
+test_same_item_id_for_different_models_is_allowed (test_probes.SchemaAndNormalizationTests.test_same_item_id_for_different_models_is_allowed) ... ok
+test_score_mode_accepts_numeric_strings (test_probes.SchemaAndNormalizationTests.test_score_mode_accepts_numeric_strings) ... ok
+test_undetectable_records_raise (test_probes.SchemaAndNormalizationTests.test_undetectable_records_raise) ... ok
+test_unknown_extra_fields_are_ignored (test_probes.SchemaAndNormalizationTests.test_unknown_extra_fields_are_ignored) ... ok
+test_below_min_n_is_insufficient_data (test_probes.VerbosityProbeTests.test_below_min_n_is_insufficient_data) ... ok
+test_judge_reason_length_takes_precedence_when_both_present (test_probes.VerbosityProbeTests.test_judge_reason_length_takes_precedence_when_both_present) ... ok
+test_label_mode_uses_pass_one_fail_zero (test_probes.VerbosityProbeTests.test_label_mode_uses_pass_one_fail_zero) ... ok
+test_length_only_on_records_with_missing_verdict_is_insufficient (test_probes.VerbosityProbeTests.test_length_only_on_records_with_missing_verdict_is_insufficient) ... ok
+test_no_length_fields_is_not_applicable (test_probes.VerbosityProbeTests.test_no_length_fields_is_not_applicable) ... ok
+test_output_tokens_is_used_when_reason_length_absent (test_probes.VerbosityProbeTests.test_output_tokens_is_used_when_reason_length_absent) ... ok
+test_positive_correlation_is_flagged (test_probes.VerbosityProbeTests.test_positive_correlation_is_flagged) ... ok
+test_zero_variance_is_insufficient_data (test_probes.VerbosityProbeTests.test_zero_variance_is_insufficient_data) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 135 tests in 11.906s
+System.Management.Automation.RemoteException
+OK
+----------------------------------------------------------------------
+
+CLI runs on ALL synthetic fixtures (cwd: free/)
+Command: python tools/run_examples.py   (runs python -m evaltrust.cli report per case)
+Exit code: 0
+----------------------------------------------------------------------
+clean                      exit=0 (expected 0) verdict=PASS kappa=0.8000 agreement=0.9000
+biased_position            exit=1 (expected 1) verdict=FAIL kappa=0.0000 agreement=0.5000
+verbose_low_agreement      exit=1 (expected 1) verdict=FAIL kappa=-0.0827 agreement=0.2222
+missing_verdicts           exit=1 (expected 1) verdict=FAIL kappa=0.8750 agreement=0.9375
+missing_verdicts_allowed   exit=0 (expected 0) verdict=PASS kappa=0.8750 agreement=0.9375
+wrote reports and exit_codes.json to C:\Users\oleen\Documents\deepseek-harness\default-workspace\venture\products\eval-trust-gate\free\examples_reports
+
+exit_codes.json:
+{
+  "biased_position": {
+    "expected": 1,
+    "json": 1,
+    "markdown": 1
+  },
+  "clean": {
+    "expected": 0,
+    "json": 0,
+    "markdown": 0
+  },
+  "missing_verdicts": {
+    "expected": 1,
+    "json": 1,
+    "markdown": 1
+  },
+  "missing_verdicts_allowed": {
+    "expected": 0,
+    "json": 0,
+    "markdown": 0
+  },
+  "verbose_low_agreement": {
+    "expected": 1,
+    "json": 1,
+    "markdown": 1
+  }
+}
+
+Reports saved in free/examples_reports/: <case>.md, <case>.json, exit_codes.json
