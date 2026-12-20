@@ -4,7 +4,7 @@ All notable changes to Judge Trust Gate (free lite edition) are recorded here. V
 
 ## [1.0.0] - 2026-12-20
 
-First public release. MIT licensed, zero runtime dependencies, Python 3.9+ (CPython 3.12.14 executed for this build).
+First public release. MIT licensed, zero runtime dependencies, Python 3.10+ (tested on CPython 3.10-3.13 in CI; CPython 3.12.14 executed for the original build).
 
 ### Added
 
@@ -23,4 +23,4 @@ First public release. MIT licensed, zero runtime dependencies, Python 3.9+ (CPyt
 ### Known limitations
 
 - Statistics assume one homogeneous sample per run. No real LLM calls, no network, no production monitoring. See `docs/limitations.md`.
-- Workflow files were not executed on GitHub from the offline build environment.
+- CI is exercised only on GitHub-hosted `ubuntu-latest` runners (CPython 3.10-3.13 for `test.yml`); other platforms are not covered by CI.

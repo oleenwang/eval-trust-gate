@@ -2,7 +2,7 @@
 
 **Audit the trustworthiness of LLM-as-judge / eval results before you gate on them.**
 
-A green eval only means the judge said "pass". Judge Trust Gate is a free, MIT-licensed, zero-dependency Python tool that checks whether the judge agrees with your human labels above chance, how uncertain that agreement is, and whether obvious biases could be inflating the score. It runs fully offline with the Python standard library (Python 3.9+). No install, no API keys, no network, no data leaving your machine.
+A green eval only means the judge said "pass". Judge Trust Gate is a free, MIT-licensed, zero-dependency Python tool that checks whether the judge agrees with your human labels above chance, how uncertain that agreement is, and whether obvious biases could be inflating the score. It runs fully offline with the Python standard library (Python 3.10+; tested on CPython 3.10-3.13). No install, no API keys, no network, no data leaving your machine.
 
 ```
 python -m evaltrust.cli report --input examples/clean.jsonl
@@ -26,7 +26,7 @@ It does **not** replace promptfoo, DeepEval or your eval runner. It audits the j
 
 ## Install-free quickstart
 
-Requirements: Python 3.9 or newer. Nothing else. Run from this `free/` directory (the one containing `evaltrust/` so `python -m evaltrust.cli` can import it).
+Requirements: Python 3.10 or newer (tested on CPython 3.10-3.13). Nothing else. Run from this `free/` directory (the one containing `evaltrust/` so `python -m evaltrust.cli` can import it).
 
 ```bash
 # 1. See a healthy synthetic judge: exit code 0
@@ -168,11 +168,11 @@ tests/                unittest suite (test_metrics.py, test_probes.py, test_fixt
 docs/limitations.md   honest limits in detail
 examples_reports/     saved reports/JSON from running the CLI on every fixture
 TEST_OUTPUT.txt       saved unittest output and CLI fixture run log
-.github/workflows/test.yml         runs the unittest suite (matrix Python 3.9-3.13, zero pip installs)
+.github/workflows/test.yml         runs the unittest suite (matrix Python 3.10-3.13, zero pip installs)
 .github/workflows/trust-gate.yml   example gate: runs the CLI on examples/clean.jsonl and fails below thresholds
 ```
 
-Local run: `python -m unittest discover -s tests -v` (135 tests at v1.0.0; tested locally on CPython 3.12.14 on Windows). `TEST_OUTPUT.txt` records the commands and results from this build. The GitHub Actions workflow files are provided as examples; they were not executed on GitHub-hosted runners from this offline build.
+Local run: `python -m unittest discover -s tests -v` (135 tests at v1.0.0; tested locally on CPython 3.12.14 on Windows). `TEST_OUTPUT.txt` records the commands and results from this build. On GitHub Actions, `test.yml` runs the same suite on CPython 3.10-3.13 and checks that fixture regeneration leaves `examples/` unchanged; `trust-gate.yml` runs the gate on `examples/clean.jsonl`.
 
 ## License
 

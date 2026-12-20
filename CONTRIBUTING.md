@@ -1,6 +1,6 @@
 # Contributing to Judge Trust Gate
 
-Thanks for helping. The free lite edition is intentionally small: **Python 3.9+ standard library only**, no runtime dependencies, no network calls, no LLM API calls. Please keep it that way.
+Thanks for helping. The free lite edition is intentionally small: **Python 3.10+ standard library only** (tested on CPython 3.10-3.13), no runtime dependencies, no network calls, no LLM API calls. Please keep it that way.
 
 ## Development workflow
 

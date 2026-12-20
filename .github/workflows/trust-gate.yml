@@ -3,9 +3,9 @@
 # which passes the default thresholds. Replace --input with your own labelled
 # JSONL (or point it at examples/biased_position.jsonl to watch the gate fail).
 #
-# Note: this workflow is an example from an offline build and has not been
-# executed on GitHub-hosted runners; the same command was run locally and its
-# output is saved in examples_reports/ and TEST_OUTPUT.txt.
+# Note: this example workflow has been executed on GitHub-hosted ubuntu-latest
+# runners and passed against the committed clean calibration sample; the same
+# command was run locally and its output is saved in examples_reports/ and TEST_OUTPUT.txt.
 name: trust-gate
 
 on:
